@@ -1,10 +1,54 @@
 ---
 
-- name: Add apache2 PPA
-  apt_repository:
-    repo: ppa:ondrej/apache2
+- name: Find legacy Apache repository definitions
+  ansible.builtin.find:
+    paths: /etc/apt/sources.list.d
+    patterns:
+      - ppa_ondrej_apache2_*.list
+      - ondrej-ubuntu-apache2-*.list
+      - ondrej-ubuntu-apache2-*.sources
+      - apache2.list
+    file_type: file
+  register: apache_legacy_repository_files
+
+- name: Remove legacy Apache repository definitions
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ apache_legacy_repository_files.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  register: apache_legacy_repositories
+
+- name: Install Apache repository dependencies
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - python3-debian
+      - xz-utils
     state: present
+    cache_valid_time: 3600
+
+- name: Install Sury archive keyring
+  ansible.builtin.apt:
+    deb: https://packages.sury.org/debsuryorg-archive-keyring.deb
+    state: present
+  register: apache_repository_keyring
+
+- name: Configure the Sury Apache repository
+  ansible.builtin.deb822_repository:
+    name: debsuryorg-apache2
+    uris: https://packages.sury.org/apache2/
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
+    signed_by: /usr/share/keyrings/debsuryorg-archive-keyring.gpg
+    state: present
+  register: apache_repository
+
+- name: Refresh the APT cache after Apache repository changes
+  ansible.builtin.apt:
     update_cache: true
+  when: apache_legacy_repositories is changed or apache_repository_keyring is changed or apache_repository is changed
 
 - name: apache2 is installed
   apt:
@@ -21,13 +65,13 @@
   apache2_module:
     name: "{{ item }}"
     state: present
-  with_items:
-   - rewrite
-   - proxy
-   - proxy_fcgi
-   - "mpm_{{ apache_mpm }}"
-   - ssl
-   - http2
-   - brotli
+  loop:
+    - rewrite
+    - proxy
+    - proxy_fcgi
+    - "mpm_{{ apache_mpm }}"
+    - ssl
+    - http2
+    - brotli
   notify:
    - restart apache2

@@ -1,10 +1,7 @@
 # ansible-apache
 
-Setups Apache2 from [ondrej/apache2](https://launchpad.net/~ondrej/+archive/ubuntu/apache2) PPA
-
-PPA follows latest Apache2 packages as maintained by the Debian Apache2 team with couple of compatibility patches on top.
-
-It also includes some widely used Apache 2 modules.
+Installs Apache 2 and commonly used modules from the
+[Sury Apache APT repository](https://packages.sury.org/apache2/).
 
 ### Example playbook
 ```yaml

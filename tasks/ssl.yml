@@ -14,11 +14,7 @@
     mode: 0700
 
 - name: Ensure Diffie Hellman Ephemeral Parameters file is generated
-  command: openssl dhparam -out /etc/apache2/ssl/dhparam4096.pem 4096
-  args:
-    creates: /etc/apache2/ssl/dhparam4096.pem
-
-- name: Ensure proper permissions of dhparam4096.pem
-  file:
+  community.crypto.openssl_dhparam:
     path: /etc/apache2/ssl/dhparam4096.pem
-    mode: 0600
+    size: 4096
+    mode: '0600'

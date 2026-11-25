@@ -4,16 +4,14 @@
   template:
     src: zone.conf.j2
     dest: "/etc/apache2/sites-available/{{ item }}.conf"
-  with_items: apache_zones
-  when: apache_zones is defined
+  loop: "{{ apache_zones | default([]) | flatten(1, skip_nulls=false) }}"
 
 - name: Link zones to sites-neabled
   file:
     src: "../sites-available/{{ item }}.conf"
     dest: "/etc/apache2/sites-enabled/100-{{ item }}.conf"
     state: link
-  with_items: apache_zones
-  when: apache_zones is defined
+  loop: "{{ apache_zones | default([]) | flatten(1, skip_nulls=false) }}"
   notify:
    - restart apache2
 
@@ -23,8 +21,7 @@
     state: directory
     owner: "{{ apache_user }}"
     group: "{{ apache_group }}"
-  with_items: apache_zones
-  when: apache_zones is defined
+  loop: "{{ apache_zones | default([]) | flatten(1, skip_nulls=false) }}"
 
 - name: Create www directory for zone
   file:
@@ -32,5 +29,4 @@
     state: directory
     owner: "{{ apache_user }}"
     group: "{{ apache_group }}"
-  with_items: apache_zones
-  when: apache_zones is defined
+  loop: "{{ apache_zones | default([]) | flatten(1, skip_nulls=false) }}"
