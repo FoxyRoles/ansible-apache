@@ -1,0 +1,25 @@
+---
+
+galaxy_info:
+  namespace: sunfoxcz
+  role_name: apache
+  author: Tomas Jacik
+  description: Install and configure Apache HTTP Server from the Sury APT repository.
+  company: sunfoxcz
+  license: MIT
+  min_ansible_version: '2.19'
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+        - resolute
+  galaxy_tags:
+    - apache
+    - web
+
+dependencies: []

@@ -1,6 +1,6 @@
 ---
 
-- import_tasks: install.yml
-- import_tasks: users.yml
-- import_tasks: ssl.yml
-- import_tasks: zones.yml
+- ansible.builtin.import_tasks: install.yml
+- ansible.builtin.import_tasks: users.yml
+- ansible.builtin.import_tasks: ssl.yml
+- ansible.builtin.import_tasks: zones.yml

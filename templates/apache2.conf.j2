@@ -1,3 +1,4 @@
+{{ ansible_managed | default('Ansible managed') | comment(prefix='', postfix='') | trim }}
 # ServerRoot "/etc/apache2"
 
 #Mutex file:${APACHE_LOCK_DIR} default

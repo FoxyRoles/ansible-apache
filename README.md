@@ -3,6 +3,11 @@
 Installs Apache 2 and commonly used modules from the
 [Sury Apache APT repository](https://packages.sury.org/apache2/).
 
+## Requirements
+
+- `ansible-core` 2.19 or newer.
+- The collections `community.general` and `community.crypto`.
+
 ### Example playbook
 ```yaml
 ---

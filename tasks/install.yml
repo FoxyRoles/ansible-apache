@@ -51,18 +51,18 @@
   when: apache_legacy_repositories is changed or apache_repository_keyring is changed or apache_repository is changed
 
 - name: apache2 is installed
-  apt:
+  ansible.builtin.apt:
     pkg: apache2
     state: present
 
 - name: apache2 is running
-  service:
+  ansible.builtin.service:
     name: apache2
     state: started
     enabled: yes
 
 - name: enable needed modules
-  apache2_module:
+  community.general.apache2_module:
     name: "{{ item }}"
     state: present
   loop:

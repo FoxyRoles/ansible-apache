@@ -1,13 +1,13 @@
 ---
 
 - name: apache2 group present
-  group:
+  ansible.builtin.group:
     name: "{{ apache_group }}"
     gid: "{{ apache_gid }}"
     state: present
 
 - name: apache2 user present
-  user:
+  ansible.builtin.user:
     name: "{{ apache_user }}"
     uid: "{{ apache_uid }}"
     group: "{{ apache_group }}"
@@ -15,14 +15,14 @@
     state: present
 
 - name: Ensure user home directory present
-  file:
+  ansible.builtin.file:
     path: "/home/{{ apache_user }}"
     state: directory
     owner: "{{ apache_user }}"
     group: "{{ apache_group }}"
 
 - name: Set apache2 user
-  lineinfile:
+  ansible.builtin.lineinfile:
     dest: /etc/apache2/envvars
     regexp: "^export APACHE_RUN_USER="
     line: "export APACHE_RUN_USER={{ apache_user }}"
@@ -30,7 +30,7 @@
    - restart apache2
 
 - name: Set apache2 group
-  lineinfile:
+  ansible.builtin.lineinfile:
     dest: /etc/apache2/envvars
     regexp: "^export APACHE_RUN_GROUP="
     line: "export APACHE_RUN_GROUP={{ apache_group }}"

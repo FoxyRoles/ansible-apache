@@ -1,3 +1,4 @@
+{{ ansible_managed | default('Ansible managed') | comment(prefix='', postfix='') | trim }}
 <VirtualHost *:80>
     Define DOCUMENT_ROOT /home/web/{{ item }}/www
     Define PHP_PORT 9000
